@@ -4,7 +4,6 @@ const mysql = require('mysql2/promise');
 
 // **********************************************
 // CONFIGURACIÓN DE CONEXIÓN A MySQL
-// ¡AJUSTA ESTAS CREDENCIALES A TU BASE DE DATOS!
 // **********************************************
 const dbConfig = {
     host: 'localhost',      
@@ -13,7 +12,7 @@ const dbConfig = {
     database: 'smartparking' 
 };
 
-// Crea el pool de conexiones (más eficiente que crear una nueva por cada petición)
+// Crea el pool de conexiones 
 const pool = mysql.createPool(dbConfig);
 
 

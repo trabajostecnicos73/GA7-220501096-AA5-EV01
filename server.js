@@ -10,8 +10,8 @@ const PORT = 3000;
 // **********************************************
 // CONFIGURACIÓN CORS
 // **********************************************
-// Configuración estricta de CORS. Debes cambiar el 'origin' 
-// al puerto donde corre tu aplicación de frontend (ej: 8080, 3001, 5173).
+// Configuración estricta de CORS. Debe ser el 
+//  puerto donde corre la aplicación de frontend (5173).
 const corsOptions = {
     // Si tu frontend corre en http://localhost:5173 (ej. Vite/React), usa esto:
     origin: 'http://localhost:5173', 
@@ -60,7 +60,6 @@ app.post('/api/auth', async (req, res) => {
             }
 
             // Registrar el usuario usando la función del módulo db.js
-            // NOTA: Recuerda que db.js debe tener la lógica de inserción actualizada
             await db.registrarUsuario({ nombre, apellido, cedula, telefono, correo, contraseña });
 
             console.log(`Usuario registrado en smartparking: ${cedula}`);
@@ -90,7 +89,7 @@ app.post('/api/auth', async (req, res) => {
         }
 
     } catch (error) {
-        // El manejo de errores incluye ahora errores de conexión o duplicidad (manejo en db.js)
+        // El manejo de errores incluye errores de conexión o duplicidad (manejo en db.js)
         console.error('Error en el proceso:', error);
         
         // Error de duplicidad de entrada (cedula o correo ya existen)
